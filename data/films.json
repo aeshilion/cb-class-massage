@@ -11,8 +11,8 @@
         "line": "Squeeze gently, from the tip to the base.",
         "description": "Squeeze each finger gently from the tip to the base, one squeeze with each click, on both hands.",
         "loop": [
-          17.4,
-          32.6
+          30.2,
+          37.2
         ],
         "steps": [
           {
@@ -46,8 +46,8 @@
         "line": "Press lightly. Make small circles.",
         "description": "Make small circles with your thumb across the palm, then bend the hand softly up and down.",
         "loop": [
-          24.6,
-          30.6
+          34.167,
+          40.167
         ],
         "steps": [
           {
@@ -88,8 +88,8 @@
         "line": "Squeeze, roll, let go. Move toward the elbow.",
         "description": "Knead your forearm from the wrist up to the elbow, on both arms.",
         "loop": [
-          19.9,
-          38.2
+          32.9,
+          42.8
         ],
         "steps": [
           {
@@ -123,8 +123,8 @@
         "line": "Squeeze, roll, let go. Move toward the shoulder.",
         "description": "Knead your upper arm from just above the elbow up to the shoulder, on both arms.",
         "loop": [
-          20.2,
-          38.6
+          32.2,
+          41.9
         ],
         "steps": [
           {
@@ -158,8 +158,8 @@
         "line": "Squeeze and let go. Move toward the neck.",
         "description": "Reach across, squeeze the shoulder muscle and let go, moving toward the neck, while the arm hangs loose.",
         "loop": [
-          19.9,
-          38.2
+          33.5,
+          43.2
         ],
         "steps": [
           {
@@ -199,8 +199,8 @@
         "line": "Light pressure. Stay off the front of the neck.",
         "description": "Rub the back of your neck with light pressure, tap softly and stroke down to the collar. Stay off the front of the neck.",
         "loop": [
-          26.5,
-          36.5
+          34.2,
+          44.2
         ],
         "steps": [
           {
@@ -235,8 +235,8 @@
         "line": "Soft pads, not nails. Loose wrists.",
         "description": "Move the skin of your scalp in small circles, then tap with loose wrists, like light rain.",
         "loop": [
-          46.333,
-          53.8
+          55.433,
+          62.9
         ],
         "steps": [
           {
@@ -271,8 +271,8 @@
         "line": "Slowly back over your head and down your neck.",
         "description": "Five slow strokes from the forehead over the head and down the back of the neck, each one a little lighter.",
         "loop": [
-          33.6,
-          39.6
+          40.733,
+          46.733
         ],
         "steps": [
           {
@@ -297,7 +297,8 @@
           }
         ],
         "alt": "Seen from the side: both hands stroke from the forehead over the head to the neck.",
-        "seamless": true
+        "seamless": true,
+        "lessRed": true
       }
     ]
   }

@@ -1,11 +1,14 @@
 // Puts new versions of the films in, under the same names. Nothing changes unless all of them pass.
 //   node tools/swap-films.mjs <folder>                      all eight, from the paths "source" in data/films.json
 //   node tools/swap-films.mjs squeeze-each-finger=<x.mp4>   single films, any file name; the .vtt lies next to the .mp4
-//   add --check to test without copying. Needs ffprobe.
-import { execFileSync } from 'node:child_process';
+//   add --check to test without copying. Needs ffmpeg and ffprobe.
+// Each film is written anew with “Made with AI” under the picture. A film with "lessRed" in data/films.json also loses its strong red.
+import { execFile, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -32,7 +35,8 @@ if (single.length) for (const arg of single) {
 
 const seconds = (t) => t.split(':').reduce((sum, part) => sum * 60 + Number(part), 0);
 const md5 = (path) => createHash('md5').update(readFileSync(path)).digest('hex');
-for (const { film, mp4 } of jobs) {
+for (const job of jobs) {
+  const { film, mp4 } = job;
   const bad = (text) => problems.push(`${film.name}: ${text}`);
   const vtt = mp4.replace(/\.mp4$/i, '.vtt');
   if (!/\.mp4$/i.test(mp4)) { bad(`not an .mp4: ${mp4}`); continue; }
@@ -51,7 +55,7 @@ for (const { film, mp4 } of jobs) {
   } catch { bad('ffprobe cannot read the mp4'); }
   const text = readFileSync(vtt, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   if (!text.startsWith('WEBVTT')) bad('vtt does not start with WEBVTT');
-  const cues = [...text.matchAll(/^([\d:.]+) --> ([\d:.]+).*\n([\s\S]*?)(?:\n\n|\n*$(?![\s\S]))/gm)].map((m) => ({ from: seconds(m[1]), to: seconds(m[2]), lines: m[3].trim().split('\n') }));
+  const cues = job.cues = [...text.matchAll(/^([\d:.]+) --> ([\d:.]+).*\n([\s\S]*?)(?:\n\n|\n*$(?![\s\S]))/gm)].map((m) => ({ from: seconds(m[1]), to: seconds(m[2]), lines: m[3].trim().split('\n') }));
   if (cues.length !== film.steps.length) bad(`${cues.length} chapters, not ${film.steps.length}`);
   else cues.forEach((cue, i) => {
     const want = [film.steps[i].title, film.steps[i].done];
@@ -64,11 +68,52 @@ if (problems.length) {
   console.error(`${problems.length} problem(s), nothing changed:\n- ${problems.join('\n- ')}`);
   process.exit(1);
 }
-for (const { film, mp4 } of jobs) {
-  const same = existsSync(`${film.target}.mp4`) && md5(`${film.target}.mp4`) === md5(mp4);
-  if (!check) {
-    mkdirSync(dirname(film.target), { recursive: true });
-    for (const end of ['.mp4', '.vtt']) { copyFileSync(mp4.replace(/\.mp4$/i, end), `${film.target}${end}.new`); renameSync(`${film.target}${end}.new`, `${film.target}${end}`); }
+// strong red becomes the tone of skin; everything else keeps its colour
+const lessRed = (file) => {
+  const step = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const n = 33, rows = [`LUT_3D_SIZE ${n}`];
+  for (let b = 0; b < n; b++) for (let g = 0; g < n; g++) for (let r = 0; r < n; r++) {
+    const [R, G, B] = [r, g, b].map((x) => x / (n - 1)), max = Math.max(R, G, B), d = max - Math.min(R, G, B), s = max ? d / max : 0;
+    const h = d === 0 ? 0 : ((max === R ? ((G - B) / d) % 6 : max === G ? (B - R) / d + 2 : (R - G) / d + 4) * 60 + 360) % 360;
+    const w = (1 - step(9, 15, Math.min(Math.abs(h - 2), 360 - Math.abs(h - 2)))) * step(0.24, 0.34, s) * step(0.1, 0.2, max);
+    const c = max * (0.3 + 0.25 * (s - 0.24)), to = [max, max - c + c * 0.3, max - c]; // hue 18 degrees
+    rows.push([R, G, B].map((v, i) => (v * (1 - w) + to[i] * w).toFixed(5)).join(' '));
   }
-  console.log(`${film.name}: ${same ? 'same film' : check ? 'would be replaced' : 'replaced'}`);
+  writeFileSync(file, `${rows.join('\n')}\n`);
+};
+const sourcesFile = join(repo, 'data/film-sources.json');
+const sources = existsSync(sourcesFile) ? JSON.parse(readFileSync(sourcesFile, 'utf8')) : {};
+const work = mkdtempSync(join(tmpdir(), 'films-'));
+const todo = [];
+for (const job of jobs) {
+  job.sum = md5(job.mp4);
+  job.same = existsSync(`${job.film.target}.mp4`) && sources[job.film.name] === job.sum;
+  if (!job.same && !check) todo.push(job);
+  else console.log(`${job.film.name}: ${job.same ? 'same film' : 'would be replaced'}`);
 }
+if (todo.some((j) => j.film.lessRed)) lessRed(join(work, 'red.cube'));
+const run = promisify(execFile);
+const write = async ({ film, mp4, cues }) => {
+  // the picture lies at 680,100 and is 1184 x 860; the label ends at its right edge, in the middle between picture and bar
+  const red = film.lessRed ? `[0:v]split[a][b];[b]crop=1184:860:680:100,lut3d=red.cube[c];[a][c]overlay=680:100:enable='between(t,${cues[0].from},${cues.at(-1).from})'[p];[p]` : '[0:v]';
+  mkdirSync(dirname(film.target), { recursive: true });
+  await run('ffmpeg', ['-v', 'error', '-y', '-i', mp4, '-i', join(repo, 'assets/made-with-ai.png'), '-filter_complex', `${red}[1:v]overlay=1864-w:997-h/2,format=yuv420p[v]`, '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-c:a', 'copy', '-movflags', '+faststart', '-f', 'mp4', `${film.target}.mp4.new`], { cwd: work });
+  copyFileSync(mp4.replace(/\.mp4$/i, '.vtt'), `${film.target}.vtt.new`);
+};
+try {
+  for (let i = 0; i < todo.length; i += 4) await Promise.all(todo.slice(i, i + 4).map(write));
+  const big = todo.filter(({ film }) => statSync(`${film.target}.mp4.new`).size > 50 * 1024 * 1024);
+  if (big.length) throw new Error(`over 50 MB after writing: ${big.map((j) => j.film.name).join(', ')}`);
+} catch (error) {
+  for (const { film } of todo) for (const end of ['.mp4', '.vtt']) rmSync(`${film.target}${end}.new`, { force: true });
+  rmSync(work, { recursive: true, force: true });
+  console.error(`Nothing changed: ${error.message}`);
+  process.exit(1);
+}
+for (const { film, sum } of todo) {
+  for (const end of ['.mp4', '.vtt']) renameSync(`${film.target}${end}.new`, `${film.target}${end}`);
+  sources[film.name] = sum;
+  console.log(`${film.name}: replaced`);
+}
+rmSync(work, { recursive: true, force: true });
+if (todo.length) writeFileSync(sourcesFile, `${JSON.stringify(sources, null, 2)}\n`);
