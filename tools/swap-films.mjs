@@ -64,6 +64,7 @@ for (const job of jobs) {
   });
 }
 
+if (!existsSync(join(repo, 'assets/made-with-ai.png'))) problems.push('assets/made-with-ai.png is missing');
 if (problems.length) {
   console.error(`${problems.length} problem(s), nothing changed:\n- ${problems.join('\n- ')}`);
   process.exit(1);
@@ -91,38 +92,47 @@ const ovals = (film) => {
     `[c${i}]crop=${w}:${h}:${680 + x}:${100 + y},lut3d=red.cube,format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='${soft}'[m${i}];` +
     `[p${i}][m${i}]overlay=${680 + x}:${100 + y}:enable='${times.map(([from, to]) => `gte(t,${from})*lt(t,${to})`).join('+')}'[p${i + 1}];`).join('') + `[p${list.length}]`;
 };
+const label = join(repo, 'assets/made-with-ai.png');
 const sourcesFile = join(repo, 'data/film-sources.json');
 const sources = existsSync(sourcesFile) ? JSON.parse(readFileSync(sourcesFile, 'utf8')) : {};
 const work = mkdtempSync(join(tmpdir(), 'films-'));
 const todo = [];
 for (const job of jobs) {
-  job.sum = md5(job.mp4);
-  job.same = existsSync(`${job.film.target}.mp4`) && sources[job.film.name] === job.sum;
+  // everything that goes into the film: both files, the label and the ovals
+  job.sum = createHash('md5').update([md5(job.mp4), md5(job.mp4.replace(/\.mp4$/i, '.vtt')), md5(label), JSON.stringify(job.film.lessRed ?? [])].join(' ')).digest('hex');
+  // a file under 100 KB is a Git LFS pointer, not a film
+  job.same = existsSync(`${job.film.target}.mp4`) && statSync(`${job.film.target}.mp4`).size > 100 * 1024 && sources[job.film.name] === job.sum;
   if (!job.same && !check) todo.push(job);
   else console.log(`${job.film.name}: ${job.same ? 'same film' : 'would be replaced'}`);
 }
 if (todo.some((j) => j.film.lessRed?.length)) lessRed(join(work, 'red.cube'));
 const run = promisify(execFile);
-const write = async ({ film, mp4 }) => {
+const stop = new AbortController();
+const write = async ({ film, mp4 }, i) => {
   // the picture lies at 680,100 and is 1184 x 860; the label ends at its right edge, in the middle between picture and bar
-  mkdirSync(dirname(film.target), { recursive: true });
-  await run('ffmpeg', ['-v', 'error', '-y', '-i', mp4, '-i', join(repo, 'assets/made-with-ai.png'), '-filter_complex', `${ovals(film)}[1:v]overlay=1864-w:997-h/2,format=yuv420p[v]`, '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-c:a', 'copy', '-movflags', '+faststart', '-f', 'mp4', `${film.target}.mp4.new`], { cwd: work });
-  copyFileSync(mp4.replace(/\.mp4$/i, '.vtt'), `${film.target}.vtt.new`);
+  await run('ffmpeg', ['-v', 'error', '-y', '-i', mp4, '-i', label, '-filter_complex', `${ovals(film)}[1:v]overlay=1864-w:997-h/2,format=yuv420p[v]`, '-map', '[v]', '-map', '0:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-c:a', 'copy', '-movflags', '+faststart', join(work, `${i}.mp4`)], { cwd: work, signal: stop.signal });
 };
+const fresh = [];
 try {
-  for (let i = 0; i < todo.length; i += 4) await Promise.all(todo.slice(i, i + 4).map(write));
-  const big = todo.filter(({ film }) => statSync(`${film.target}.mp4.new`).size > 50 * 1024 * 1024);
+  // the films are written in the temp folder; the repo is touched only when all of them are there
+  for (let i = 0; i < todo.length; i += 4) await Promise.all(todo.slice(i, i + 4).map((job, k) => write(job, i + k)));
+  const big = todo.filter((_, i) => statSync(join(work, `${i}.mp4`)).size > 50 * 1024 * 1024);
   if (big.length) throw new Error(`over 50 MB after writing: ${big.map((j) => j.film.name).join(', ')}`);
+  todo.forEach(({ film, mp4 }, i) => {
+    mkdirSync(dirname(film.target), { recursive: true });
+    for (const [from, end] of [[join(work, `${i}.mp4`), '.mp4'], [mp4.replace(/\.mp4$/i, '.vtt'), '.vtt']]) { fresh.push(`${film.target}${end}.new`); copyFileSync(from, `${film.target}${end}.new`); }
+  });
+  for (const { film, sum } of todo) {
+    for (const end of ['.mp4', '.vtt']) renameSync(`${film.target}${end}.new`, `${film.target}${end}`);
+    sources[film.name] = sum;
+    writeFileSync(sourcesFile, `${JSON.stringify(sources, null, 2)}\n`);
+    console.log(`${film.name}: replaced`);
+  }
 } catch (error) {
-  for (const { film } of todo) for (const end of ['.mp4', '.vtt']) rmSync(`${film.target}${end}.new`, { force: true });
+  stop.abort();
+  for (const path of fresh) rmSync(path, { force: true });
   rmSync(work, { recursive: true, force: true });
-  console.error(`Nothing changed: ${error.message}`);
+  console.error(`Stopped, films not named above are unchanged: ${error.message}`);
   process.exit(1);
 }
-for (const { film, sum } of todo) {
-  for (const end of ['.mp4', '.vtt']) renameSync(`${film.target}${end}.new`, `${film.target}${end}`);
-  sources[film.name] = sum;
-  console.log(`${film.name}: replaced`);
-}
 rmSync(work, { recursive: true, force: true });
-if (todo.length) writeFileSync(sourcesFile, `${JSON.stringify(sources, null, 2)}\n`);
