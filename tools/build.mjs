@@ -12,7 +12,7 @@ const two = (n) => String(n).padStart(2, '0');
 const course = read('data/class.json');
 const modules = read('data/films.json');
 const stop = 'This is a short break, not a treatment. Stop if it hurts.';
-const care = ['Skip any spot that is injured, swollen, hot or numb.', 'Never press on the front of your neck.', 'If you are ill or unsure, ask a doctor first.'];
+const care = ['Skip any spot that is injured, swollen, hot or numb.', 'Never press on the front or the sides of your neck.', 'Stop if you feel dizzy, sick or tingling.', 'If you are ill or unsure, ask a doctor first.'];
 
 const page = (title, cls, main, picture, script = '') => `<!doctype html>
 <html lang="en">
@@ -43,8 +43,9 @@ const mapped = modules.map((m, at) => {
     write(slides[0], page('Before you start', ' class="care"', `<h1>A break, not a treatment</h1>
 <ul>
 <li>Stop if it hurts.</li>
+<li>Stop if you feel dizzy, sick or tingling.</li>
 <li>Skip any spot that is injured, swollen, hot or numb.</li>
-<li>Never press on the front of your neck.</li>
+<li>Never press on the front or the sides of your neck.</li>
 <li>Ill or unsure? Ask a doctor first.</li>
 </ul>`, '<img src="../../../assets/portrait.jpg" alt="A woman in a teal sweater sits at a wooden desk, her hands resting on it.">'));
     write(narration[0], `# Before you start\n\nSit at your desk. Your own hands are all you need.\n\n${stop} ${care.join(' ')}\n`);
