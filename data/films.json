@@ -298,7 +298,52 @@
         ],
         "alt": "Seen from the side: both hands stroke from the forehead over the head to the neck.",
         "seamless": true,
-        "lessRed": true
+        "lessRed": [
+          {
+            "box": [
+              780,
+              110,
+              180,
+              250
+            ],
+            "times": [
+              [
+                7.367,
+                32.4
+              ],
+              [
+                43.067,
+                46.067
+              ],
+              [
+                49.067,
+                52.067
+              ]
+            ]
+          },
+          {
+            "box": [
+              790,
+              100,
+              210,
+              320
+            ],
+            "times": [
+              [
+                32.4,
+                43.067
+              ],
+              [
+                46.067,
+                49.067
+              ],
+              [
+                52.067,
+                56.0
+              ]
+            ]
+          }
+        ]
       }
     ]
   }
