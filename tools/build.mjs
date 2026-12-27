@@ -55,7 +55,9 @@ const mapped = modules.map((m, at) => {
     narration.push(`${file}.md`);
     write(`${file}.html`, page(f.title, '', `<h1>${f.title}</h1>
 <p>${f.line}</p>`, `<video src="${f.name}.mp4" poster="${f.name}.jpg" muted autoplay loop playsinline disablepictureinpicture aria-label="${f.alt}"></video>`, '\n<script src="../../../shared/rub.js"></script>'));
-    write(`${file}.md`, `# ${f.title}\n\n${f.description}\n\nTo follow along, open the film “${f.title}” under “Instructions”.\n`);
+    // the player shows this text but not the module text, so every module opens with the cautions
+    const first = at > 0 && i === 0 ? `${stop} ${care.join(' ')}\n\n` : '';
+    write(`${file}.md`, `# ${f.title}\n\n${first}${f.description}\n\nTo follow along, open the film “${f.title}” under “Instructions”.\n`);
     if (process.argv.includes('--pictures')) {
       const video = join(repo, `${dir}/instructions/${two(i + 1)}-${f.name}.mp4`);
       const [from, to] = f.loop;
