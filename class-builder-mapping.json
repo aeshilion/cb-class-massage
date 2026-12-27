@@ -1,0 +1,194 @@
+{
+  "schema": "class-builder-mapping/1",
+  "type": "health",
+  "slug": "eight-short-rubs-at-your-desk",
+  "course": {
+    "title": "8 Short Rubs for Hands, Arms and Neck",
+    "description": "Eight short films to follow along at your desk. Your own hands are all you need. Skip any spot that is injured, swollen, hot or numb. Never press on the front of your neck. If you are ill or unsure, ask a doctor first. A break, not a treatment. The voice is computer-generated. Made by EA Projektentwicklung.",
+    "level": "Beginner",
+    "tags": [
+      "hands",
+      "arms",
+      "neck",
+      "break",
+      "desk"
+    ],
+    "lastUpdated": "2026-12-27",
+    "language": "en",
+    "free": true,
+    "image": "assets/cover.jpg",
+    "setupRequirements": []
+  },
+  "modules": [
+    {
+      "number": 1,
+      "id": "01-hands",
+      "title": "Hands",
+      "knowledge": "modules/01-hands/README.md",
+      "topics": [],
+      "slides": [
+        "modules/01-hands/slides/before-you-start.html",
+        {
+          "file": "modules/01-hands/slides/squeeze-each-finger.html",
+          "sources": [
+            {
+              "title": "J. H. Kellogg, The Art of Massage, 1923, p. 79",
+              "url": "https://archive.org/stream/33631000R.nlm.nih.gov/33631000R_djvu.txt"
+            }
+          ]
+        },
+        {
+          "file": "modules/01-hands/slides/roll-your-palm.html",
+          "sources": [
+            {
+              "title": "J. H. Kellogg, The Art of Massage, 1923, p. 79",
+              "url": "https://archive.org/stream/33631000R.nlm.nih.gov/33631000R_djvu.txt"
+            }
+          ]
+        }
+      ],
+      "narration": [
+        "modules/01-hands/slides/before-you-start.md",
+        "modules/01-hands/slides/squeeze-each-finger.md",
+        "modules/01-hands/slides/roll-your-palm.md"
+      ],
+      "demos": [],
+      "instructions": [
+        {
+          "title": "Squeeze each finger",
+          "video": "modules/01-hands/instructions/01-squeeze-each-finger.mp4",
+          "index": "modules/01-hands/instructions/01-squeeze-each-finger.vtt"
+        },
+        {
+          "title": "Roll your palm",
+          "video": "modules/01-hands/instructions/02-roll-your-palm.mp4",
+          "index": "modules/01-hands/instructions/02-roll-your-palm.vtt"
+        }
+      ],
+      "labs": [],
+      "quiz": "modules/01-hands/quiz.json"
+    },
+    {
+      "number": 2,
+      "id": "02-arms-and-shoulders",
+      "title": "Arms and shoulders",
+      "knowledge": "modules/02-arms-and-shoulders/README.md",
+      "topics": [],
+      "slides": [
+        {
+          "file": "modules/02-arms-and-shoulders/slides/knead-your-forearm.html",
+          "sources": [
+            {
+              "title": "J. H. Kellogg, The Art of Massage, 1923, p. 80",
+              "url": "https://archive.org/stream/33631000R.nlm.nih.gov/33631000R_djvu.txt"
+            }
+          ]
+        },
+        {
+          "file": "modules/02-arms-and-shoulders/slides/knead-your-upper-arm.html",
+          "sources": [
+            {
+              "title": "J. H. Kellogg, The Art of Massage, 1923, p. 80",
+              "url": "https://archive.org/stream/33631000R.nlm.nih.gov/33631000R_djvu.txt"
+            }
+          ]
+        },
+        {
+          "file": "modules/02-arms-and-shoulders/slides/squeeze-your-shoulder.html",
+          "sources": [
+            {
+              "title": "J. H. Kellogg, The Art of Massage, 1923, pp. 80–81",
+              "url": "https://archive.org/stream/33631000R.nlm.nih.gov/33631000R_djvu.txt"
+            }
+          ]
+        }
+      ],
+      "narration": [
+        "modules/02-arms-and-shoulders/slides/knead-your-forearm.md",
+        "modules/02-arms-and-shoulders/slides/knead-your-upper-arm.md",
+        "modules/02-arms-and-shoulders/slides/squeeze-your-shoulder.md"
+      ],
+      "demos": [],
+      "instructions": [
+        {
+          "title": "Knead your forearm",
+          "video": "modules/02-arms-and-shoulders/instructions/01-knead-your-forearm.mp4",
+          "index": "modules/02-arms-and-shoulders/instructions/01-knead-your-forearm.vtt"
+        },
+        {
+          "title": "Knead your upper arm",
+          "video": "modules/02-arms-and-shoulders/instructions/02-knead-your-upper-arm.mp4",
+          "index": "modules/02-arms-and-shoulders/instructions/02-knead-your-upper-arm.vtt"
+        },
+        {
+          "title": "Squeeze your shoulder",
+          "video": "modules/02-arms-and-shoulders/instructions/03-squeeze-your-shoulder.mp4",
+          "index": "modules/02-arms-and-shoulders/instructions/03-squeeze-your-shoulder.vtt"
+        }
+      ],
+      "labs": [],
+      "quiz": "modules/02-arms-and-shoulders/quiz.json"
+    },
+    {
+      "number": 3,
+      "id": "03-neck-and-head",
+      "title": "Neck and head",
+      "knowledge": "modules/03-neck-and-head/README.md",
+      "topics": [],
+      "slides": [
+        {
+          "file": "modules/03-neck-and-head/slides/rub-the-back-of-your-neck.html",
+          "sources": [
+            {
+              "title": "J. H. Kellogg, The Art of Massage, 1923, pp. 121–122",
+              "url": "https://archive.org/stream/33631000R.nlm.nih.gov/33631000R_djvu.txt"
+            }
+          ]
+        },
+        {
+          "file": "modules/03-neck-and-head/slides/tap-your-scalp.html",
+          "sources": [
+            {
+              "title": "J. H. Kellogg, The Art of Massage, 1923, pp. 87, 119",
+              "url": "https://archive.org/stream/33631000R.nlm.nih.gov/33631000R_djvu.txt"
+            }
+          ]
+        },
+        {
+          "file": "modules/03-neck-and-head/slides/stroke-it-out.html",
+          "sources": [
+            {
+              "title": "J. H. Kellogg, The Art of Massage, 1923, pp. 121–122",
+              "url": "https://archive.org/stream/33631000R.nlm.nih.gov/33631000R_djvu.txt"
+            }
+          ]
+        }
+      ],
+      "narration": [
+        "modules/03-neck-and-head/slides/rub-the-back-of-your-neck.md",
+        "modules/03-neck-and-head/slides/tap-your-scalp.md",
+        "modules/03-neck-and-head/slides/stroke-it-out.md"
+      ],
+      "demos": [],
+      "instructions": [
+        {
+          "title": "Rub the back of your neck",
+          "video": "modules/03-neck-and-head/instructions/01-rub-the-back-of-your-neck.mp4",
+          "index": "modules/03-neck-and-head/instructions/01-rub-the-back-of-your-neck.vtt"
+        },
+        {
+          "title": "Tap your scalp",
+          "video": "modules/03-neck-and-head/instructions/02-tap-your-scalp.mp4",
+          "index": "modules/03-neck-and-head/instructions/02-tap-your-scalp.vtt"
+        },
+        {
+          "title": "Stroke it out",
+          "video": "modules/03-neck-and-head/instructions/03-stroke-it-out.mp4",
+          "index": "modules/03-neck-and-head/instructions/03-stroke-it-out.vtt"
+        }
+      ],
+      "labs": [],
+      "quiz": "modules/03-neck-and-head/quiz.json"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "Final",
+    "questionText": "Where do your fingers never press?",
+    "options": [
+      "On the back of the neck",
+      "On the front of the neck",
+      "On the back of the head"
+    ],
+    "correctIndex": 1,
+    "explanation": "All rubs for the neck stay on the back of it. Stay off the front."
+  },
+  {
+    "kind": "Final",
+    "questionText": "How much pressure do you use when you rub the back of your neck?",
+    "options": [
+      "As much as you can stand",
+      "More with every stroke",
+      "Light pressure"
+    ],
+    "correctIndex": 2,
+    "explanation": "Light pressure is enough. Rub slowly from side to side."
+  },
+  {
+    "kind": "Final",
+    "questionText": "What touches your head when you tap your scalp?",
+    "options": [
+      "The soft pads of your fingers",
+      "Your nails",
+      "Your knuckles"
+    ],
+    "correctIndex": 0,
+    "explanation": "Use the soft pads, not the nails, and keep your wrists loose."
+  },
+  {
+    "kind": "Final",
+    "questionText": "You stroke over your head five times. How do the strokes change?",
+    "options": [
+      "Each one is a little faster",
+      "Each one is a little lighter",
+      "Each one is a little firmer"
+    ],
+    "correctIndex": 1,
+    "explanation": "They get lighter and lighter. A soft tone ends the last one."
+  }
+]

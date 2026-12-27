@@ -1,0 +1,301 @@
+[
+  {
+    "id": "01-hands",
+    "title": "Hands",
+    "films": [
+      {
+        "name": "squeeze-each-finger",
+        "title": "Squeeze each finger",
+        "pages": "p. 79",
+        "source": "film1/out/squeeze-ki.mp4",
+        "line": "Squeeze gently, from the tip to the base.",
+        "description": "Squeeze each finger gently from the tip to the base, one squeeze with each click, on both hands.",
+        "loop": [
+          17.4,
+          32.6
+        ],
+        "steps": [
+          {
+            "title": "Hold a fingertip",
+            "say": "Hold one hand in front of you. Take the tip of a finger between the thumb and fingers of your other hand.",
+            "done": "You hold the finger just below the nail."
+          },
+          {
+            "title": "Squeeze and move down",
+            "say": "Squeeze gently, let go, and move a little closer to the hand. One squeeze with each click.",
+            "done": "You have reached the base of the finger."
+          },
+          {
+            "title": "Do every finger",
+            "say": "Now the next finger. Take your time, until you hear a soft tone.",
+            "done": "You have squeezed all five fingers."
+          },
+          {
+            "title": "Change hands",
+            "say": "Change hands and do the same again.",
+            "done": "Both hands are done."
+          }
+        ],
+        "alt": "One hand squeezes a finger of the other hand and moves from the tip to the base."
+      },
+      {
+        "name": "roll-your-palm",
+        "title": "Roll your palm",
+        "pages": "p. 79",
+        "source": "film2-8/f2/out/press-palm.mp4",
+        "line": "Press lightly. Make small circles.",
+        "description": "Make small circles with your thumb across the palm, then bend the hand softly up and down.",
+        "loop": [
+          18.8,
+          37.8
+        ],
+        "steps": [
+          {
+            "title": "Turn your palm up",
+            "say": "Turn one palm up. Put your other thumb in the middle of it, and the fingers behind the hand.",
+            "done": "Your thumb lies in the middle of your palm."
+          },
+          {
+            "title": "Make small circles",
+            "say": "Press lightly and make small circles. Move across the whole palm.",
+            "done": "Your thumb has been everywhere on the palm."
+          },
+          {
+            "title": "Roll the hand",
+            "say": "Keep your thumb in the palm. Bend the hand softly up and down, like a sheet of thick paper.",
+            "done": "The middle of your hand has moved a little."
+          },
+          {
+            "title": "Change hands",
+            "say": "Change hands and do the same again.",
+            "done": "Both palms are done."
+          }
+        ],
+        "alt": "A thumb makes small circles on the open palm of the other hand."
+      }
+    ]
+  },
+  {
+    "id": "02-arms-and-shoulders",
+    "title": "Arms and shoulders",
+    "films": [
+      {
+        "name": "knead-your-forearm",
+        "title": "Knead your forearm",
+        "pages": "p. 80",
+        "source": "film2-8/f3/out/knead-forearm.mp4",
+        "line": "Squeeze, roll, let go. Move toward the elbow.",
+        "description": "Knead your forearm from the wrist up to the elbow, on both arms.",
+        "loop": [
+          19.9,
+          38.2
+        ],
+        "steps": [
+          {
+            "title": "Hold your wrist",
+            "say": "Rest one hand on the desk. Hold that arm just above the wrist, thumb on one side, fingers on the other.",
+            "done": "Your hand lies around the forearm."
+          },
+          {
+            "title": "Knead up to the elbow",
+            "say": "Squeeze, roll the muscle a little, and let go. Move toward the elbow, one step with each click.",
+            "done": "You have reached the elbow."
+          },
+          {
+            "title": "Do it again",
+            "say": "Go back to the wrist and do it once more.",
+            "done": "You have reached the elbow twice."
+          },
+          {
+            "title": "Change arms",
+            "say": "Change arms and do the same again.",
+            "done": "Both forearms are done."
+          }
+        ],
+        "alt": "A hand kneads the forearm that rests on the desk, from the wrist to the elbow."
+      },
+      {
+        "name": "knead-your-upper-arm",
+        "title": "Knead your upper arm",
+        "pages": "p. 80",
+        "source": "film2-8/f7/out/upper-arm.mp4",
+        "line": "Squeeze, roll, let go. Move toward the shoulder.",
+        "description": "Knead your upper arm from just above the elbow up to the shoulder, on both arms.",
+        "loop": [
+          20.2,
+          38.6
+        ],
+        "steps": [
+          {
+            "title": "Hold your upper arm",
+            "say": "Let one arm rest. Put your other hand around the upper arm, just above the elbow.",
+            "done": "Your hand lies around the arm, just above the elbow."
+          },
+          {
+            "title": "Knead up the arm",
+            "say": "Squeeze the muscle, roll it a little, and let go. Move up toward the shoulder, one step with each click.",
+            "done": "You have reached the shoulder."
+          },
+          {
+            "title": "Do it again",
+            "say": "Go back to the elbow and do it once more.",
+            "done": "You have reached the shoulder twice."
+          },
+          {
+            "title": "Change arms",
+            "say": "Change arms and do the same again.",
+            "done": "Both upper arms are done."
+          }
+        ],
+        "alt": "A hand kneads the other upper arm, from the elbow to the shoulder."
+      },
+      {
+        "name": "squeeze-your-shoulder",
+        "title": "Squeeze your shoulder",
+        "pages": "pp. 80–81",
+        "source": "film2-8/f4/out/squeeze-shoulder.mp4",
+        "line": "Squeeze and let go. Move toward the neck.",
+        "description": "Reach across, squeeze the shoulder muscle and let go, moving toward the neck, while the arm hangs loose.",
+        "loop": [
+          19.9,
+          38.2
+        ],
+        "steps": [
+          {
+            "title": "Reach across",
+            "say": "Sit upright. Reach across your chest and put your hand on the opposite shoulder, at its outer edge.",
+            "done": "Your hand lies on the opposite shoulder."
+          },
+          {
+            "title": "Squeeze and let go",
+            "say": "Take the muscle in your whole hand. Squeeze, and let go. Move over the shoulder toward the neck.",
+            "done": "Your hand is on top of the shoulder."
+          },
+          {
+            "title": "Let the shoulder drop",
+            "say": "Let the arm hang loose while you repeat it. Keep breathing.",
+            "done": "The shoulder hangs loose."
+          },
+          {
+            "title": "Change sides",
+            "say": "Change sides and do the same again.",
+            "done": "Both shoulders are done."
+          }
+        ],
+        "alt": "Seen from behind: a hand squeezes the opposite shoulder and moves toward the neck."
+      }
+    ]
+  },
+  {
+    "id": "03-neck-and-head",
+    "title": "Neck and head",
+    "films": [
+      {
+        "name": "rub-the-back-of-your-neck",
+        "title": "Rub the back of your neck",
+        "pages": "pp. 121–122",
+        "source": "film2-8/f5/out/rub-neck.mp4",
+        "line": "Light pressure. Stay off the front of the neck.",
+        "description": "Rub the back of your neck with light pressure, tap softly and stroke down to the collar. Stay off the front of the neck.",
+        "loop": [
+          20.8,
+          42.8
+        ],
+        "steps": [
+          {
+            "title": "Put one hand behind your neck",
+            "say": "Lower your head a little. Put the fingers of one hand flat on the back of your neck. Stay off the front of the neck.",
+            "done": "Your fingers lie flat on the back of your neck."
+          },
+          {
+            "title": "Rub slowly",
+            "say": "Rub slowly from side to side. Light pressure is enough.",
+            "done": "Your fingers have gone from side to side a few times."
+          },
+          {
+            "title": "Tap gently",
+            "say": "Now tap softly with your fingertips, one tap with each click.",
+            "done": "You have heard ten clicks."
+          },
+          {
+            "title": "Stroke down",
+            "say": "Stroke slowly from the hair down to the collar. Three times.",
+            "done": "You have stroked down three times."
+          }
+        ],
+        "alt": "Seen from behind: the fingers of one hand rub the back of the neck."
+      },
+      {
+        "name": "tap-your-scalp",
+        "title": "Tap your scalp",
+        "pages": "pp. 87, 119",
+        "source": "film2-8/f6/out/scalp.mp4",
+        "line": "Soft pads, not nails. Loose wrists.",
+        "description": "Move the skin of your scalp in small circles, then tap with loose wrists, like light rain.",
+        "loop": [
+          41.3,
+          63.8
+        ],
+        "steps": [
+          {
+            "title": "Spread your fingers",
+            "say": "Put the fingertips of both hands on the back of your head, one hand on each side. Use the soft pads, not the nails.",
+            "done": "All your fingertips touch your head."
+          },
+          {
+            "title": "Move the skin",
+            "say": "Keep your fingers in place and move the skin in small circles.",
+            "done": "The skin moves with your fingers."
+          },
+          {
+            "title": "Tap like light rain",
+            "say": "Now tap over the back and the top of your head with loose wrists, like light rain.",
+            "done": "You have tapped the back and the top of your head."
+          },
+          {
+            "title": "Take your hands away",
+            "say": "Stop, put your hands on the desk, and sit still for a moment.",
+            "done": "Your hands rest on the desk."
+          }
+        ],
+        "alt": "Seen from behind: the fingertips of both hands tap the head."
+      },
+      {
+        "name": "stroke-it-out",
+        "title": "Stroke it out",
+        "pages": "pp. 121–122",
+        "source": "film2-8/f8/out/stroke-head.mp4",
+        "line": "Slowly back over your head and down your neck.",
+        "description": "Five slow strokes from the forehead over the head and down the back of the neck, each one a little lighter.",
+        "loop": [
+          17.4,
+          27.3
+        ],
+        "steps": [
+          {
+            "title": "Start at your forehead",
+            "say": "Put the fingertips of both hands on your forehead, where the hair begins.",
+            "done": "Your fingertips lie on your forehead."
+          },
+          {
+            "title": "Stroke over the head",
+            "say": "Stroke slowly back over your head and down the back of your neck.",
+            "done": "Your hands have reached your collar."
+          },
+          {
+            "title": "Five slow strokes",
+            "say": "Four more. Each one a little lighter. A soft tone ends the last one.",
+            "done": "You hear the tone."
+          },
+          {
+            "title": "Let your hands rest",
+            "say": "Put your hands on the desk and let them rest.",
+            "done": "Your hands rest on the desk."
+          }
+        ],
+        "alt": "Seen from the side: both hands stroke from the forehead over the head to the neck."
+      }
+    ],
+    "care": "Never press on the front of your neck. Skip any spot that is injured, swollen, hot or numb."
+  }
+]

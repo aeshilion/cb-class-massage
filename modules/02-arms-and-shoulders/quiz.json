@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "Final",
+    "questionText": "You knead your forearm. Which way does your hand move?",
+    "options": [
+      "From the elbow to the wrist",
+      "From the wrist to the elbow",
+      "Around the wrist only"
+    ],
+    "correctIndex": 1,
+    "explanation": "You start just above the wrist and take one step toward the elbow with each click."
+  },
+  {
+    "kind": "Final",
+    "questionText": "What does your hand do at each step along the upper arm?",
+    "options": [
+      "It squeezes, rolls the muscle a little and lets go",
+      "It holds as tightly as it can until the next click",
+      "It taps the skin with the fingertips"
+    ],
+    "correctIndex": 0,
+    "explanation": "Squeeze, roll, let go. Then one step up toward the shoulder."
+  },
+  {
+    "kind": "Final",
+    "questionText": "Which hand squeezes your shoulder?",
+    "options": [
+      "The hand on the same side",
+      "Both hands together",
+      "The hand from the other side"
+    ],
+    "correctIndex": 2,
+    "explanation": "You reach across your chest to the opposite shoulder. The arm on that side hangs loose."
+  },
+  {
+    "kind": "Final",
+    "questionText": "It hurts when you squeeze your shoulder. What do you do?",
+    "options": [
+      "Stop",
+      "Go on until the soft tone",
+      "Squeeze faster"
+    ],
+    "correctIndex": 0,
+    "explanation": "Stop if it hurts. This is a short break, not a treatment."
+  }
+]

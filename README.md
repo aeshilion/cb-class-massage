@@ -1,0 +1,39 @@
+# 8 Short Rubs for Hands, Arms and Neck
+
+A small class for the Class Builder. Eight films to follow along at the desk, in three modules. Your own hands are all you need.
+
+This is a short break, not a treatment. Stop if it hurts. Skip any spot that is injured, swollen, hot or numb. Never press on the front of your neck. If you are ill or unsure, ask a doctor first.
+
+| Module | Films |
+|---|---|
+| Hands | Squeeze each finger, Roll your palm |
+| Arms and shoulders | Knead your forearm, Knead your upper arm, Squeeze your shoulder |
+| Neck and head | Rub the back of your neck, Tap your scalp, Stroke it out |
+
+Import: `class-builder import-class <owner>/<repo> --server <url>`. All mp4 files are in Git LFS.
+
+Each module has a text with the steps, one slide per rub with a silent loop, the films with four chapters each, and a quiz.
+
+## Change something
+
+- `data/class.json` and `data/films.json` hold the texts. `node tools/build.mjs` writes the mapping, the module texts and the slides from them. The quizzes and `assets/` are edited by hand.
+- New versions of the films keep their names: `node tools/swap-films.mjs <folder>` takes all eight, `node tools/swap-films.mjs squeeze-each-finger=<file.mp4>` takes one, `--check` only tests. The `.vtt` lies next to the `.mp4`. If one of them does not fit (size, format, chapter texts), nothing changes. Needs ffprobe.
+- `node tools/build.mjs --pictures` cuts the loops for the slides out of the films again, at the times in `loop`. Only needed when the pictures change. Needs ffmpeg.
+- Each film has a one-sentence `description` in `data/films.json`. The mapping has no field for it, so an import does not bring it along.
+
+## Sources
+
+Adapted from J. H. Kellogg, The Art of Massage, edition of 1923 (public domain), [full text](https://archive.org/stream/33631000R.nlm.nih.gov/33631000R_djvu.txt). The book shows the strokes on a patient. Our own additions: doing them on yourself, all counts, clicks and pauses, the change of hands and the safety notes. The medical claims of the book are not part of this course.
+
+| Film | Page |
+|---|---|
+| Squeeze each finger | 79 |
+| Roll your palm | 79 |
+| Knead your forearm | 80 |
+| Knead your upper arm | 80 |
+| Squeeze your shoulder | 80–81 |
+| Rub the back of your neck | 121–122 |
+| Tap your scalp | 87, 119 |
+| Stroke it out | 121–122 |
+
+The woman in the pictures does not exist. The pictures are made with AI from a 3D model, and the voice is computer-generated. Made by EA Projektentwicklung.

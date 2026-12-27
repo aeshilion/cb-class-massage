@@ -1,0 +1,12 @@
+/* The stage is 1280 x 720 and the player shrinks it: 0.35 on a tablet, 0.21 on a phone. So: few words, 54 px and more. */
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; }
+body { display: flex; background: #e2d1bb; color: #15181a; font: 600 58px/1.16 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+main { flex: none; width: 500px; padding: 0 24px 0 44px; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
+p, li { text-wrap: balance; }
+h1 { font-size: 78px; line-height: 1.02; letter-spacing: -1.5px; font-weight: 800; }
+figure { position: relative; flex: 1; height: 720px; overflow: hidden; }
+video, img { width: 100%; height: 100%; object-fit: cover; display: block; }
+figcaption { position: absolute; inset: auto 0 0; padding: 90px 30px 20px; text-align: right; color: #fff; font-size: 44px; line-height: 1; background: linear-gradient(#0e1c2000, #0e1c20b0); pointer-events: none; }
+.care main { width: 800px; gap: 22px; }
+.care ul { list-style: none; padding: 0; display: grid; gap: 20px; font-size: 56px; line-height: 1.1; }

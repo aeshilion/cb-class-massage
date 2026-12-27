@@ -1,0 +1,46 @@
+[
+  {
+    "kind": "Final",
+    "questionText": "You squeeze a finger. Where do you start?",
+    "options": [
+      "At the base, close to the palm",
+      "In the middle, at the joint",
+      "At the tip, just below the nail"
+    ],
+    "correctIndex": 2,
+    "explanation": "From the tip you move a little closer to the hand with each click."
+  },
+  {
+    "kind": "Final",
+    "questionText": "Your thumb lies in the middle of your palm. What does it do first?",
+    "options": [
+      "It makes small circles with light pressure",
+      "It presses hard on one spot",
+      "It pulls the fingers back"
+    ],
+    "correctIndex": 0,
+    "explanation": "Small circles, across the whole palm. After that you bend the hand softly up and down."
+  },
+  {
+    "kind": "Final",
+    "questionText": "One of your fingers is swollen. What do you do?",
+    "options": [
+      "Squeeze it more gently",
+      "Leave it out",
+      "Do it last"
+    ],
+    "correctIndex": 1,
+    "explanation": "Skip any spot that is injured, swollen, hot or numb."
+  },
+  {
+    "kind": "Final",
+    "questionText": "You are ill and not sure if a rub is a good idea today. What comes first?",
+    "options": [
+      "Try one hand and see",
+      "Pick the shortest film",
+      "Ask a doctor"
+    ],
+    "correctIndex": 2,
+    "explanation": "This is a short break, not a treatment. If you are ill or unsure, ask a doctor first."
+  }
+]
