@@ -2,7 +2,11 @@
 
 This is a short break, not a treatment. Stop if it hurts.
 
-Never press on the front of your neck. Skip any spot that is injured, swollen, hot or numb.
+Before you start:
+
+- Skip any spot that is injured, swollen, hot or numb.
+- Never press on the front of your neck.
+- If you are ill or unsure, ask a doctor first.
 
 ## Rub the back of your neck
 

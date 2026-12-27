@@ -12,13 +12,13 @@ This is a short break, not a treatment. Stop if it hurts. Skip any spot that is 
 
 Import: `class-builder import-class <owner>/<repo> --server <url>`. All mp4 files are in Git LFS.
 
-Each module has a text with the steps, one slide per rub with a silent loop, the films with four chapters each, and a quiz.
+Each module has a text with the steps, one slide per rub with a silent loop (the first module starts with a slide on safety), the films with four chapters each, and a quiz.
 
 ## Change something
 
 - `data/class.json` and `data/films.json` hold the texts. `node tools/build.mjs` writes the mapping, the module texts and the slides from them. The quizzes and `assets/` are edited by hand.
-- New versions of the films keep their names: `node tools/swap-films.mjs <folder>` takes all eight, `node tools/swap-films.mjs squeeze-each-finger=<file.mp4>` takes one, `--check` only tests. The `.vtt` lies next to the `.mp4`. If one of them does not fit (size, format, chapter texts), nothing changes. Needs ffprobe.
-- `node tools/build.mjs --pictures` cuts the loops for the slides out of the films again, at the times in `loop`. Only needed when the pictures change. Needs ffmpeg.
+- New versions of the films keep their names: `node tools/swap-films.mjs <folder>` takes all eight from the paths in `source`, `node tools/swap-films.mjs squeeze-each-finger=<file.mp4>` takes one, `--check` only tests. The `.vtt` lies next to the `.mp4`. If one of them does not fit (size, format, chapter texts), nothing changes. Needs ffprobe.
+- `node tools/build.mjs --pictures` cuts the loops for the slides out of the films again, at the times in `loop`. Only needed when the pictures change; check the times first, because they belong to the films in this repo. `seamless` means that the last pose is the first one, all other loops end with a short fade. Needs ffmpeg.
 - Each film has a one-sentence `description` in `data/films.json`. The mapping has no field for it, so an import does not bring it along.
 
 ## Sources

@@ -14,9 +14,9 @@
     "kind": "Final",
     "questionText": "Your thumb lies in the middle of your palm. What does it do first?",
     "options": [
-      "It makes small circles with light pressure",
-      "It presses hard on one spot",
-      "It pulls the fingers back"
+      "It makes small, light circles",
+      "It presses hard on one spot only",
+      "It pulls the fingers backward"
     ],
     "correctIndex": 0,
     "explanation": "Small circles, across the whole palm. After that you bend the hand softly up and down."

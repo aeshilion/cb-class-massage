@@ -46,8 +46,8 @@
         "line": "Press lightly. Make small circles.",
         "description": "Make small circles with your thumb across the palm, then bend the hand softly up and down.",
         "loop": [
-          18.8,
-          37.8
+          24.6,
+          30.6
         ],
         "steps": [
           {
@@ -71,7 +71,8 @@
             "done": "Both palms are done."
           }
         ],
-        "alt": "A thumb makes small circles on the open palm of the other hand."
+        "alt": "A thumb makes small circles on the open palm of the other hand.",
+        "seamless": true
       }
     ]
   },
@@ -198,8 +199,8 @@
         "line": "Light pressure. Stay off the front of the neck.",
         "description": "Rub the back of your neck with light pressure, tap softly and stroke down to the collar. Stay off the front of the neck.",
         "loop": [
-          20.8,
-          42.8
+          26.5,
+          36.5
         ],
         "steps": [
           {
@@ -223,7 +224,8 @@
             "done": "You have stroked down three times."
           }
         ],
-        "alt": "Seen from behind: the fingers of one hand rub the back of the neck."
+        "alt": "Seen from behind: the fingers of one hand rub the back of the neck.",
+        "seamless": true
       },
       {
         "name": "tap-your-scalp",
@@ -233,8 +235,8 @@
         "line": "Soft pads, not nails. Loose wrists.",
         "description": "Move the skin of your scalp in small circles, then tap with loose wrists, like light rain.",
         "loop": [
-          41.3,
-          63.8
+          46.333,
+          53.8
         ],
         "steps": [
           {
@@ -258,7 +260,8 @@
             "done": "Your hands rest on the desk."
           }
         ],
-        "alt": "Seen from behind: the fingertips of both hands tap the head."
+        "alt": "Seen from behind: the fingertips of both hands tap the head.",
+        "seamless": true
       },
       {
         "name": "stroke-it-out",
@@ -268,8 +271,8 @@
         "line": "Slowly back over your head and down your neck.",
         "description": "Five slow strokes from the forehead over the head and down the back of the neck, each one a little lighter.",
         "loop": [
-          17.4,
-          27.3
+          33.6,
+          39.6
         ],
         "steps": [
           {
@@ -293,9 +296,9 @@
             "done": "Your hands rest on the desk."
           }
         ],
-        "alt": "Seen from the side: both hands stroke from the forehead over the head to the neck."
+        "alt": "Seen from the side: both hands stroke from the forehead over the head to the neck.",
+        "seamless": true
       }
-    ],
-    "care": "Never press on the front of your neck. Skip any spot that is injured, swollen, hot or numb."
+    ]
   }
 ]

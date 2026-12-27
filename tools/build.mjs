@@ -59,15 +59,14 @@ const mapped = modules.map((m, at) => {
     if (process.argv.includes('--pictures')) {
       const video = join(repo, `${dir}/instructions/${two(i + 1)}-${f.name}.mp4`);
       const [from, to] = f.loop;
-      // the picture inside the film card, without its round corners; the last half second fades into the first
-      const crop = 'crop=1152:828:696:116,scale=1002:720,fps=30,setsar=1';
-      const fade = 0.5;
-      const chain = `[0:v]${crop},split[a][b];[a]trim=start=${fade},setpts=PTS-STARTPTS[body];[b]trim=end=${fade},setpts=PTS-STARTPTS[head];[body][head]xfade=transition=fade:duration=${fade}:offset=${(to - from - 2 * fade).toFixed(3)},format=yuv420p[v]`;
-      execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(from), '-t', String(to - from), '-i', video, '-filter_complex', chain, '-map', '[v]', '-an', '-c:v', 'libx264', '-crf', '24', '-preset', 'slow', '-movflags', '+faststart', '-map_metadata', '-1', join(repo, `${file}.mp4`)], { stdio: ['ignore', 'inherit', 'inherit'] });
+      // the picture inside the film card, without its round corners; if the last pose is not the first one, the loop ends in the colour of the slide
+      const end = f.seamless ? '' : `,fade=t=out:st=${(to - from - 0.4).toFixed(3)}:d=0.35:color=0xe2d1bb`;
+      const look = `crop=1152:828:696:116,scale=1002:720,fps=30,setsar=1${end},format=yuv420p`;
+      execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(from), '-t', String(to - from), '-i', video, '-vf', look, '-an', '-c:v', 'libx264', '-crf', '24', '-preset', 'slow', '-movflags', '+faststart', '-map_metadata', '-1', join(repo, `${file}.mp4`)], { stdio: ['ignore', 'inherit', 'inherit'] });
       execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', join(repo, `${file}.mp4`), '-frames:v', '1', '-q:v', '3', join(repo, `${file}.jpg`)], { stdio: ['ignore', 'inherit', 'inherit'] });
     }
   });
-  write(`${dir}/README.md`, `# ${m.title}\n\n${stop}\n\n${at === 0 ? `Before you start:\n\n${care.map((c) => `- ${c}`).join('\n')}\n\n` : `${m.care ?? care[0]}\n\n`}${m.films.map((f) => `## ${f.title}\n\n${f.steps.map((s, n) => `${n + 1}. **${s.title}.** ${s.say}`).join('\n')}`).join('\n\n')}\n\nUnder “Instructions” there is a film to follow along for each of them.\n`);
+  write(`${dir}/README.md`, `# ${m.title}\n\n${stop}\n\nBefore you start:\n\n${care.map((c) => `- ${c}`).join('\n')}\n\n${m.films.map((f) => `## ${f.title}\n\n${f.steps.map((s, n) => `${n + 1}. **${s.title}.** ${s.say}`).join('\n')}`).join('\n\n')}\n\nUnder “Instructions” there is a film to follow along for each of them.\n`);
   return {
     number: at + 1, id: m.id, title: m.title, knowledge: `${dir}/README.md`, topics: [], slides, narration, demos: [],
     instructions: m.films.map((f, i) => { const path = `${dir}/instructions/${two(i + 1)}-${f.name}`; return { title: f.title, video: `${path}.mp4`, index: `${path}.vtt` }; }),
