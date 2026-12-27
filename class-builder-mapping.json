@@ -16,7 +16,8 @@
     "lastUpdated": "2026-12-27",
     "language": "en",
     "free": true,
-    "image": "assets/cover.jpg",
+    "image": "assets/class-image.webp",
+    "banner": "assets/class-image.banner.webp",
     "setupRequirements": []
   },
   "modules": [
@@ -25,7 +26,16 @@
       "id": "01-hands",
       "title": "Hands",
       "knowledge": "modules/01-hands/README.md",
-      "topics": [],
+      "topics": [
+        {
+          "id": "squeeze-each-finger",
+          "title": "Squeeze each finger"
+        },
+        {
+          "id": "roll-your-palm",
+          "title": "Roll your palm"
+        }
+      ],
       "slides": [
         "modules/01-hands/slides/before-you-start.html",
         {
@@ -73,7 +83,20 @@
       "id": "02-arms-and-shoulders",
       "title": "Arms and shoulders",
       "knowledge": "modules/02-arms-and-shoulders/README.md",
-      "topics": [],
+      "topics": [
+        {
+          "id": "knead-your-forearm",
+          "title": "Knead your forearm"
+        },
+        {
+          "id": "knead-your-upper-arm",
+          "title": "Knead your upper arm"
+        },
+        {
+          "id": "squeeze-your-shoulder",
+          "title": "Squeeze your shoulder"
+        }
+      ],
       "slides": [
         {
           "file": "modules/02-arms-and-shoulders/slides/knead-your-forearm.html",
@@ -134,7 +157,20 @@
       "id": "03-neck-and-head",
       "title": "Neck and head",
       "knowledge": "modules/03-neck-and-head/README.md",
-      "topics": [],
+      "topics": [
+        {
+          "id": "rub-the-back-of-your-neck",
+          "title": "Rub the back of your neck"
+        },
+        {
+          "id": "tap-your-scalp",
+          "title": "Tap your scalp"
+        },
+        {
+          "id": "stroke-it-out",
+          "title": "Stroke it out"
+        }
+      ],
       "slides": [
         {
           "file": "modules/03-neck-and-head/slides/rub-the-back-of-your-neck.html",

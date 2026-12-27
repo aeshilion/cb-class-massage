@@ -71,7 +71,7 @@ const mapped = modules.map((m, at) => {
   });
   write(`${dir}/README.md`, `# ${m.title}\n\n${stop}\n\nBefore you start:\n\n${care.map((c) => `- ${c}`).join('\n')}\n\n${m.films.map((f) => `## ${f.title}\n\n${f.steps.map((s, n) => `${n + 1}. **${s.title}.** ${s.say}`).join('\n')}`).join('\n\n')}\n\nUnder “Instructions” there is a film to follow along for each of them.\n`);
   return {
-    number: at + 1, id: m.id, title: m.title, knowledge: `${dir}/README.md`, topics: [], slides, narration, demos: [],
+    number: at + 1, id: m.id, title: m.title, knowledge: `${dir}/README.md`, topics: m.films.map((f) => ({ id: f.name, title: f.title })), slides, narration, demos: [],
     instructions: m.films.map((f, i) => { const path = `${dir}/instructions/${two(i + 1)}-${f.name}`; return { title: f.title, video: `${path}.mp4`, index: `${path}.vtt` }; }),
     labs: [], quiz: `${dir}/quiz.json`,
   };
@@ -79,7 +79,7 @@ const mapped = modules.map((m, at) => {
 
 write('class-builder-mapping.json', JSON.stringify({
   schema: 'class-builder-mapping/1', type: 'health', slug: course.slug,
-  course: { title: course.title, description: course.description, level: 'Beginner', tags: course.tags, lastUpdated: course.lastUpdated, language: 'en', free: true, image: 'assets/cover.jpg', setupRequirements: [] },
+  course: { title: course.title, description: course.description, level: 'Beginner', tags: course.tags, lastUpdated: course.lastUpdated, language: 'en', free: true, image: 'assets/class-image.webp', banner: 'assets/class-image.banner.webp', setupRequirements: [] },
   modules: mapped,
 }, null, 2) + '\n');
 console.log(`${mapped.length} modules, ${mapped.flatMap((m) => m.instructions).length} films`);
