@@ -35,7 +35,7 @@ Adapted from J. H. Kellogg, The Art of Massage, edition of 1923 (public domain),
 | Knead your upper arm | 80 |
 | Squeeze your shoulder | 80–81 |
 | Rub the back of your neck | 121–122 |
-| Tap your scalp | 87, 119 |
+| Tap your scalp | 87 |
 | Stroke it out | 121–122 |
 
 The woman in the pictures does not exist. The pictures are made with AI from a 3D model, and the voice is computer-generated. Made by EA Projektentwicklung.
